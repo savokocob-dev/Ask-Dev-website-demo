@@ -1,0 +1,11 @@
+{
+  "name": "devpulse-survey",
+  "version": "1.0.0",
+  "private": true,
+  "description": "แบบสำรวจผลกระทบของ AI ต่อคนทำงานสาย IT พร้อมหน้าแอดมิน",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

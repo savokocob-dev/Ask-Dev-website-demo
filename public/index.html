@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevPulse — AI กับงานสาย IT</title>
+  <meta name="description" content="แบบสำรวจคนทำงานสาย IT ว่า AI ที่เขียนโค้ดได้ส่งผลกับงานอย่างไร และอยากได้อะไรมาช่วย">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" data-go="intro">
+      <span class="brand-mark" aria-hidden="true">±</span>
+      <span>DevPulse</span>
+    </a>
+    <span class="topbar-meta">แบบสำรวจ 2026</span>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section class="view is-active" id="view-intro">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>AI เขียนโค้ดได้แล้ว<br>งานของคุณเปลี่ยนไปแค่ไหน</h1>
+          <p class="lead">เราอยากรู้จากคนทำงานจริง ทั้ง Developer, QA, DevOps, Data, Designer และ PM
+            ว่า AI ทำให้งานเร็วขึ้น ยากขึ้น หรือน่ากังวลตรงไหน และอะไรที่จะช่วยได้จริง</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="survey">
+              เริ่มทำแบบสอบถาม
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="hero-meta">5 ส่วน · ประมาณ 6 นาที · ไม่เก็บชื่อหรืออีเมล</span>
+          </div>
+        </div>
+
+        <figure class="pr" aria-label="ตัวอย่าง pull request ที่ AI เขียนและมีคนรีวิว">
+          <div class="pr-head">
+            <span class="pr-file">src/billing/invoice.ts</span>
+            <span class="pr-stat"><span class="add">+3</span> <span class="del">−2</span></span>
+          </div>
+          <div class="pr-hunk">@@ -12,7 +12,8 @@ export function calcTotal(items, discount)</div>
+          <ol class="pr-code">
+            <li class="ctx"><span class="g">12</span><code>  if (!items.length) return 0</code></li>
+            <li class="del"><span class="g">−</span><code>  const total = items.reduce((s, i) =&gt; s + i.price, 0)</code></li>
+            <li class="del"><span class="g">−</span><code>  return total - discount</code></li>
+            <li class="add"><span class="g">+</span><code>  const subtotal = items.reduce((s, i) =&gt; s + i.price * i.qty, 0)</code></li>
+            <li class="add"><span class="g">+</span><code>  const applied = Math.min(discount, subtotal)</code></li>
+            <li class="add"><span class="g">+</span><code>  return round2(subtotal - applied)</code></li>
+          </ol>
+          <div class="pr-note">
+            <span class="pr-author">แนะนำโดย AI assistant · แก้ 1 ฟังก์ชัน</span>
+          </div>
+          <div class="pr-comment">
+            <span class="avatar" aria-hidden="true">ปว</span>
+            <div>
+              <p class="pr-who">ปวีณา <span>Senior Backend · รีวิวเมื่อ 14 นาทีก่อน</span></p>
+              <p>อ่านง่ายขึ้นเยอะ แต่ถ้า discount ติดลบ ยอดรวมจะเพิ่มขึ้นแทน ส่วนนี้ยังไม่มีเทสต์ ใครเป็นคนเช็ก</p>
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="topics">
+        <div>
+          <h3><span class="tick add">+</span>ผลกระทบ</h3>
+          <p>ความเร็ว คุณภาพโค้ด ภาระรีวิว และความคาดหวังที่เปลี่ยนไป</p>
+        </div>
+        <div>
+          <h3><span class="tick del">−</span>ความกังวล</h3>
+          <p>ทักษะที่ถดถอย ความปลอดภัย ลิขสิทธิ์ และอนาคตของ Junior</p>
+        </div>
+        <div>
+          <h3><span class="tick">→</span>สิ่งที่อยากให้มี</h3>
+          <p>เครื่องมือ นโยบาย การอบรม และสิ่งที่องค์กรควรทำ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Survey -->
+    <section class="view" id="view-survey">
+      <div class="survey-shell">
+        <aside class="stepper" aria-label="ขั้นตอน">
+          <ol id="stepList"></ol>
+        </aside>
+        <div class="survey-main">
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+          <form id="surveyForm" novalidate>
+            <div id="steps"></div>
+            <div class="form-nav">
+              <button type="button" class="btn btn-ghost" id="prevBtn">ย้อนกลับ</button>
+              <span class="step-count" id="stepCount"></span>
+              <button type="button" class="btn btn-primary" id="nextBtn">ถัดไป</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thanks -->
+    <section class="view" id="view-thanks">
+      <div class="thanks">
+        <p class="thanks-mark" aria-hidden="true">+1</p>
+        <h2>ได้รับคำตอบของคุณแล้ว</h2>
+        <p class="lead">ขอบคุณที่สละเวลา ความเห็นนี้จะถูกรวมเข้ากับคำตอบของคนอื่นเพื่อสรุปภาพรวม</p>
+        <div class="summary-card" id="personalSummary"></div>
+        <button class="btn btn-ghost" id="againBtn">ตอบอีกครั้ง</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>DevPulse · แบบสำรวจ AI กับงานสาย IT</span>
+    <span>คำตอบใช้เพื่อสรุปผลภาพรวมเท่านั้น</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/questions.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>

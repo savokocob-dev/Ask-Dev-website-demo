@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>DevPulse — แอดมิน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <header class="topbar">
+    <a class="brand" href="/admin">
+      <span class="brand-mark" aria-hidden="true">±</span>
+      <span>DevPulse</span>
+      <span class="admin-tag">admin</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="link" href="/" target="_blank" rel="noopener">เปิดแบบสอบถาม</a>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn" hidden>ออกจากระบบ</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="loginView" hidden>
+      <form class="login" id="loginForm">
+        <h1>เข้าสู่ระบบแอดมิน</h1>
+        <p>ดูคำตอบทั้งหมดของแบบสำรวจ</p>
+        <label for="password">รหัสผ่าน</label>
+        <input class="field" type="password" id="password" name="password" autocomplete="current-password" required>
+        <button class="btn btn-primary" type="submit">เข้าสู่ระบบ</button>
+        <p class="err" id="loginErr" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashView" hidden>
+      <div class="dash-head">
+        <div>
+          <h1>ผลแบบสำรวจ</h1>
+          <p id="dashMeta">กำลังโหลด</p>
+        </div>
+        <div class="dash-tools">
+          <select class="field" id="periodFilter" aria-label="ช่วงเวลา">
+            <option value="all">ทุกช่วงเวลา</option>
+            <option value="7">7 วันล่าสุด</option>
+            <option value="30">30 วันล่าสุด</option>
+          </select>
+          <select class="field" id="roleFilter" aria-label="บทบาท">
+            <option value="">ทุกบทบาท</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="refreshBtn">รีเฟรช</button>
+          <a class="btn btn-ghost btn-sm" href="/api/admin/export.csv">ส่งออก CSV</a>
+          <a class="btn btn-ghost btn-sm" href="/api/admin/export.json">JSON</a>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="dash-grid" id="dashGrid"></div>
+    </section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="detailTitle">
+    <div class="detail-head">
+      <div>
+        <h2 id="detailTitle">คำตอบ</h2>
+        <p id="detailMeta"></p>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="closeDetail">ปิด</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="detail-foot">
+      <button class="btn btn-ghost btn-sm btn-danger" id="deleteBtn">ลบคำตอบนี้</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/questions.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
